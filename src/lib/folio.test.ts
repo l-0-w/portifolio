@@ -6,6 +6,7 @@ import {
   profile,
   readings,
   sections,
+  stack,
   socialLinks,
   writings,
 } from "../content/portfolio.ts";
@@ -113,5 +114,15 @@ describe("fólio", () => {
     assert.ok(profile.trade.trim());
     assert.equal("headline" in profile, false);
     assert.equal("issue" in profile, false);
+  });
+
+  it("agrupa as tecnologias sem grupo vazio nem item repetido no grupo", () => {
+    assert.ok(stack.length > 0);
+    assert.equal(new Set(stack.map((group) => group.label)).size, stack.length);
+    for (const group of stack) {
+      assert.ok(group.label.trim());
+      assert.ok(group.items.length > 0, group.label);
+      assert.equal(new Set(group.items).size, group.items.length, group.label);
+    }
   });
 });

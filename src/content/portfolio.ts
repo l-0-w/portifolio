@@ -184,6 +184,51 @@ export const profile = {
   ] satisfies InlinePart[][],
 };
 
+export type StackGroup = {
+  label: string;
+  items: readonly string[];
+};
+
+/** O que está na mão. O último grupo é o que ainda está sendo explorado. */
+export const stack: readonly StackGroup[] = [
+  {
+    label: "Linguagens",
+    items: ["C++", "C", "Rust", "Zig", "Java", "TypeScript", "JavaScript", "Python", "GLSL", "Shell"],
+  },
+  {
+    label: "Sistemas e gráficos",
+    items: ["CMake", "OpenGL", "GLFW", "GLM", "Cargo", "Npcap", "clangd"],
+  },
+  {
+    label: "Back-end",
+    items: ["Rust (Axum, Tokio)", "Spring Boot", "Express", "Hono", "JWT", "Knex", "SQLite", "libSQL"],
+  },
+  {
+    label: "Web",
+    items: ["React", "Next.js", "Vite", "React Router", "Tailwind", "shadcn/ui", "Axios"],
+  },
+  {
+    label: "Mobile e IoT",
+    items: ["React Native", "Expo", "EAS", "ESP32", "PlatformIO", "WebSocket", "Tauri"],
+  },
+  {
+    label: "DevOps e testes",
+    items: ["Docker", "Docker Compose", "GitHub Actions", "Jest", "Playwright", "Postman"],
+  },
+  {
+    label: "Nuvem",
+    items: ["Google Cloud", "AWS", "Vercel", "Render", "Railway", "Turso", "GitHub Pages"],
+  },
+  {
+    label: "Ferramentas",
+    items: ["CLion", "IntelliJ", "VS Code", "Neovim", "WSL2", "Claude Code"],
+  },
+  {
+    label: "Explorando",
+    items: ["WebTransport", "QUIC", "Ray tracing", "Gemini Live API", "ONNX"],
+  },
+];
+
 export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
