@@ -6,7 +6,8 @@ import {
   profile,
   readings,
   sections,
-  stack,
+  platformIds,
+  platforms,
   socialLinks,
   writings,
 } from "../content/portfolio.ts";
@@ -116,13 +117,22 @@ describe("fólio", () => {
     assert.equal("issue" in profile, false);
   });
 
-  it("agrupa as tecnologias sem grupo vazio nem item repetido no grupo", () => {
-    assert.ok(stack.length > 0);
-    assert.equal(new Set(stack.map((group) => group.label)).size, stack.length);
-    for (const group of stack) {
-      assert.ok(group.label.trim());
-      assert.ok(group.items.length > 0, group.label);
-      assert.equal(new Set(group.items).size, group.items.length, group.label);
+  it("dá a cada plataforma título, texto e tecnologias sem repetir nome", () => {
+    assert.ok(platforms.length > 0);
+    assert.equal(new Set(platforms.map((item) => item.id)).size, platforms.length);
+    for (const platform of platforms) {
+      assert.ok(platform.title.trim(), platform.id);
+      assert.ok(platform.lead.trim(), platform.id);
+      assert.ok(platform.items.length > 0, platform.id);
+      assert.equal(new Set(platform.items).size, platform.items.length, platform.id);
     }
+  });
+
+  it("deixa Tecnologias como a última aba", () => {
+    assert.equal(sections[sections.length - 1].id, "tecnologias");
+    assert.deepEqual(
+      platforms.map((item) => item.id),
+      [...platformIds],
+    );
   });
 });
