@@ -61,7 +61,7 @@ export function selectedProject(
   return item.project;
 }
 
-/** A grade tem 3×4 retratos por página. */
+/** A grade tem 4 retratos na largura e 3 na altura, 12 por página. */
 export const rosterPageSize = 12;
 
 export function pageCount(items: readonly RosterItem[]): number {

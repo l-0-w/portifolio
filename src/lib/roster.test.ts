@@ -78,7 +78,7 @@ describe("elenco", () => {
     }
   });
 
-  it("separa a grade em páginas de 3×4 sem perder nem repetir ninguém", () => {
+  it("separa a grade em páginas de 4×3 (largura × altura) sem perder nem repetir ninguém", () => {
     assert.equal(rosterPageSize, 12);
     const pages = pageCount(items);
     assert.equal(pages, Math.ceil(items.length / 12));
