@@ -9,6 +9,8 @@
  * `mark: "novo"` imprime a tarja. A ordem do elenco está em `rosterSlots`.
  * As gravuras ficam em `public/projetos/`.
  * `linkLabel` nomeia o link externo da folha quando o href começa com http.
+ * `visibility` imprime o adesivo Público ou Privado. Projeto privado fica com `href` "#"
+ * e `repos` sem `href`; o público leva o link de cada repositório.
  * O perfil tem `trade` e três `tags`. Escrituras e leituras têm `id`.
  * Uma leitura pode ter `cover`, o caminho da capa em `public/`.
  * O clique seleciona a escritura ou a leitura. O botão "Ler" só aparece se o href começa com http.
@@ -76,6 +78,19 @@ export const craftMarkLabel: Record<CraftMark, string> = {
   medida: "Medida",
 };
 
+export type Visibility = "publico" | "privado";
+
+export const visibilityLabel: Record<Visibility, string> = {
+  publico: "Público",
+  privado: "Privado",
+};
+
+/** Um repositório do projeto. Só o público tem `href`. */
+export type Repo = {
+  name: string;
+  href?: string;
+};
+
 export type ProjectFigure = {
   src: string;
   alt: string;
@@ -94,6 +109,8 @@ export type Project = {
   accent: Accent;
   motif: Motif;
   mark?: "novo";
+  visibility: Visibility;
+  repos: readonly Repo[];
   poster: PosterId;
   tags: readonly [string, string, string];
   marks: readonly [CraftMark, CraftMark, CraftMark, CraftMark];
@@ -183,19 +200,30 @@ export const sections = [
 
 export type SectionId = (typeof sections)[number]["id"];
 
+const open = (name: string): Repo => ({
+  name,
+  href: `https://github.com/L-0-W/${name}`,
+});
+
+const closed = (name: string): Repo => ({ name });
+
+const github = (name: string) => `github.com/L-0-W/${name}`;
+const sealedUrl = (name: string) => `privado · ${name}`;
+
 export const projects: Project[] = [
   {
     slug: "portal-administrativo",
     title: "Portal Administrativo",
     description:
       "Portal para o dia a dia de uma empresa: boletos, recebimentos, transferências, usuários e plugins para falar com outros lugares, como WhatsApp, Instagram, Gmail e MCP. Nasceu para a Revele Cosméticos e serve a qualquer operação.",
-    url: "github.com/L-0-W/revele_portal_muriae",
-    href: "https://github.com/L-0-W/revele_portal_muriae",
-    linkLabel: "Código",
+    url: sealedUrl("revele_portal_muriae"),
+    href: "#",
     icon: "clipboard",
     accent: "ochre",
     motif: "dots",
     mark: "novo",
+    visibility: "privado",
+    repos: [closed("revele_portal_muriae")],
     poster: "sheet",
     tags: ["Administrativo", "Utilizável", "Em evolução"],
     marks: ["grade", "medida", "prova", "voz"],
@@ -236,6 +264,421 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "grifo",
+    title: "Grifo",
+    description:
+      "Uma mesa de estudo: leitor de PDF com marcações e notas ligadas num grafo, a Mesa. Monorepo com app web, desktop (Tauri), celular (Expo), CLI própria e uma API de sincronização com OCR. Funciona offline no navegador.",
+    url: sealedUrl("brain-study"),
+    href: "#",
+    icon: "notebook",
+    accent: "plum",
+    motif: "cross",
+    visibility: "privado",
+    repos: [closed("brain-study")],
+    poster: "folio",
+    tags: ["Estudo", "Monorepo", "Em evolução"],
+    marks: ["grade", "movimento", "prova", "papel"],
+    figures: [],
+  },
+  {
+    slug: "revele-portal",
+    title: "Revele Portal",
+    description:
+      "ERP em três partes: um orquestrador em Rust que integra APIs como Mercos e Bling e carrega plugins Node.js por IPC, um SDK de plugins com telas dirigidas pelo servidor e um front em React com design system próprio.",
+    url: sealedUrl("RevelePortal-*"),
+    href: "#",
+    icon: "grid",
+    accent: "teal",
+    motif: "hatch",
+    visibility: "privado",
+    repos: [
+      closed("RevelePortal-Backend"),
+      closed("RevelePortal-Frontend"),
+      closed("RevelePortal-Plugin"),
+    ],
+    poster: "press",
+    tags: ["Rust", "Plugins", "Em evolução"],
+    marks: ["movimento", "grade", "medida", "prova"],
+    figures: [],
+  },
+  {
+    slug: "opengl",
+    title: "OpenGL",
+    description:
+      "Mini engine gráfica 3D feita do zero em C e C++ modernos. Duas camadas: ENGINE (janela, câmera, malhas, shaders GLSL, teclado e mouse) e APP (eventos, comandos e mundo). GLFW e GLM entram por CMake.",
+    url: github("opengl"),
+    href: "https://github.com/L-0-W/opengl",
+    linkLabel: "Código",
+    icon: "grid",
+    accent: "blue",
+    motif: "cross",
+    visibility: "publico",
+    repos: [open("opengl")],
+    poster: "pin",
+    tags: ["Gráficos", "C / C++", "Estudo"],
+    marks: ["movimento", "cor", "medida", "grade"],
+    figures: [],
+  },
+  {
+    slug: "storage-gram",
+    title: "Storage Gram",
+    description:
+      "Workspace em Rust que usa o Telegram como camada de armazenamento. Tem uma API de bancos e tabelas (create_db, create_table, insert, get), macros procedurais com #[derive(StoreTable)] e um site de documentação.",
+    url: github("storage_gram"),
+    href: "https://github.com/L-0-W/storage_gram",
+    linkLabel: "Código",
+    icon: "book",
+    accent: "red",
+    motif: "dots",
+    visibility: "publico",
+    repos: [open("storage_gram")],
+    poster: "sort",
+    tags: ["Rust", "Macros", "Experimento"],
+    marks: ["tipo", "grade", "prova", "medida"],
+    figures: [],
+  },
+  {
+    slug: "helpsecure",
+    title: "HelpSecure",
+    description:
+      "Sistema IoT de ponta a ponta: app em React Native (Expo) com telas de autenticação e firmware em C++ para ESP32-CAM, com câmera, sensor ultrassônico e comunicação em tempo real por WebSocket.",
+    url: github("HelpSecure"),
+    href: "https://github.com/L-0-W/HelpSecure",
+    linkLabel: "Código",
+    icon: "bell",
+    accent: "green",
+    motif: "hatch",
+    visibility: "publico",
+    repos: [open("HelpSecure")],
+    poster: "lamp",
+    tags: ["IoT", "Mobile", "Protótipo"],
+    marks: ["voz", "movimento", "medida", "prova"],
+    figures: [],
+  },
+  {
+    slug: "api-robotica-movel",
+    title: "API de Robótica Móvel",
+    description:
+      "Back-end em Rust (Axum e Tokio) para um robô móvel: login com Argon2 e tokens assinados, SQLite, streaming de câmera por WebSocket e reconhecimento facial com modelos ONNX.",
+    url: sealedUrl("API_ROBOTICA_MOVEL"),
+    href: "#",
+    icon: "bell",
+    accent: "ochre",
+    motif: "cross",
+    visibility: "privado",
+    repos: [closed("API_ROBOTICA_MOVEL")],
+    poster: "lamp",
+    tags: ["Rust", "Robótica", "Protótipo"],
+    marks: ["voz", "movimento", "prova", "medida"],
+    figures: [],
+  },
+  {
+    slug: "cloud-streaming",
+    title: "Cloud Streaming",
+    description:
+      "Experimento de tela remota: o cliente captura a tela, converte as cores, codifica em H.264 e envia por WebTransport e QUIC a um servidor concorrente em Rust. Usa certificados autoassinados, só para teste.",
+    url: sealedUrl("cloudex · cloud_server · cloud_apps"),
+    href: "#",
+    icon: "grid",
+    accent: "blue",
+    motif: "dots",
+    visibility: "privado",
+    repos: [closed("cloudex"), closed("cloud_server"), closed("cloud_apps")],
+    poster: "sort",
+    tags: ["Rust", "QUIC", "Experimento"],
+    marks: ["movimento", "cor", "medida", "prova"],
+    figures: [],
+  },
+  {
+    slug: "simples-sniffer",
+    title: "Simples Sniffer",
+    description:
+      "Sniffer de pacotes de rede para Windows com Npcap, com build em Zig integrando código C. Estudo de captura e análise de tráfego bruto.",
+    url: github("simples_sniffer"),
+    href: "https://github.com/L-0-W/simples_sniffer",
+    linkLabel: "Código",
+    icon: "bell",
+    accent: "red",
+    motif: "hatch",
+    visibility: "publico",
+    repos: [open("simples_sniffer")],
+    poster: "pin",
+    tags: ["Redes", "C / Zig", "Estudo"],
+    marks: ["medida", "prova", "movimento", "grade"],
+    figures: [],
+  },
+  {
+    slug: "twod-math-lib",
+    title: "TwoDMathLib",
+    description:
+      "Biblioteca de matemática 2D em C e C++ (C23 e C++26) para vetores e geometria, empacotada com CMake e Presets, com testes lógicos e testes visuais em suítes separadas.",
+    url: github("TwoDMathLib"),
+    href: "https://github.com/L-0-W/TwoDMathLib",
+    linkLabel: "Código",
+    icon: "type",
+    accent: "teal",
+    motif: "cross",
+    visibility: "publico",
+    repos: [open("TwoDMathLib")],
+    poster: "sort",
+    tags: ["Matemática", "C / C++", "Em evolução"],
+    marks: ["medida", "grade", "prova", "tipo"],
+    figures: [],
+  },
+  {
+    slug: "api-fundacao-guia",
+    title: "API Fundação Guia",
+    description:
+      "API REST em TypeScript, em camadas (router, controller, business, data), para eventos, notícias e vagas de uma fundação. Tem JWT, Argon2, Knex com SQLite, testes em Jest, front-end próprio e um scraper que a alimenta.",
+    url: "3 repositórios · github.com/L-0-W",
+    href: "https://github.com/L-0-W/API_FUNDACAO_GUIA",
+    linkLabel: "Código da API",
+    icon: "clipboard",
+    accent: "green",
+    motif: "dots",
+    visibility: "publico",
+    repos: [
+      open("API_FUNDACAO_GUIA"),
+      open("API_FUNDACAO_GUIA_FRONT"),
+      open("fundacao_scrapper"),
+    ],
+    poster: "sheet",
+    tags: ["Full-stack", "API REST", "Testado"],
+    marks: ["grade", "prova", "medida", "voz"],
+    figures: [],
+  },
+  {
+    slug: "allocators",
+    title: "Allocators",
+    description:
+      "Estudo de alocadores de memória customizados em C++, com um alocador linear e a aritmética de ponteiros feita à mão.",
+    url: github("allocators"),
+    href: "https://github.com/L-0-W/allocators",
+    linkLabel: "Código",
+    icon: "type",
+    accent: "plum",
+    motif: "plain",
+    visibility: "publico",
+    repos: [open("allocators")],
+    poster: "press",
+    tags: ["Memória", "C++", "Estudo"],
+    marks: ["medida", "prova", "grade", "papel"],
+    figures: [],
+  },
+  {
+    slug: "ray-tracer",
+    title: "Ray Tracer",
+    description:
+      "Ray tracer em Rust: vetores, raios e cores gerando imagens PPM, com ambiente reproduzível em Nix.",
+    url: github("color_image_creator"),
+    href: "https://github.com/L-0-W/color_image_creator",
+    linkLabel: "Código",
+    icon: "grid",
+    accent: "ochre",
+    motif: "dots",
+    visibility: "publico",
+    repos: [open("color_image_creator")],
+    poster: "lamp",
+    tags: ["Gráficos", "Rust", "Estudo"],
+    marks: ["cor", "medida", "prova", "movimento"],
+    figures: [],
+  },
+  {
+    slug: "red4api",
+    title: "RED4api",
+    description:
+      "Biblioteca em C++ para aprender modding de Cyberpunk 2077: integra o RED4ext.SDK a um transpilador que gera scripts .reds. Está incompleta e não pretende substituir as ferramentas tradicionais.",
+    url: github("RED4api"),
+    href: "https://github.com/L-0-W/RED4api",
+    linkLabel: "Código",
+    icon: "type",
+    accent: "red",
+    motif: "cross",
+    visibility: "publico",
+    repos: [open("RED4api")],
+    poster: "folio",
+    tags: ["Modding", "C++", "Inacabado"],
+    marks: ["tipo", "grade", "medida", "prova"],
+    figures: [],
+  },
+  {
+    slug: "revele-automacoes",
+    title: "Revele Automações",
+    description:
+      "Bots e scripts para o varejo: robô de estoque que consolida faltantes e compras, automação de WhatsApp, rotina em Python que acha clientes inativos nas planilhas de vendas e uma landing page institucional.",
+    url: sealedUrl("Revele-Sistemas · revele_lading_page"),
+    href: "#",
+    icon: "bell",
+    accent: "teal",
+    motif: "plain",
+    visibility: "privado",
+    repos: [closed("Revele-Sistemas"), closed("revele_lading_page")],
+    poster: "pin",
+    tags: ["Automação", "Varejo", "Scripts"],
+    marks: ["voz", "movimento", "medida", "prova"],
+    figures: [],
+  },
+  {
+    slug: "garimpai",
+    title: "GarimpAI",
+    description:
+      "Protótipo de app mobile de chat com IA para lojistas, em Expo e HeroUI Native, com animações em Reanimated e dados simulados. O agente e a integração com o Bling ainda não existem.",
+    url: sealedUrl("garimpai-cui"),
+    href: "#",
+    icon: "bell",
+    accent: "plum",
+    motif: "hatch",
+    visibility: "privado",
+    repos: [closed("garimpai-cui")],
+    poster: "lamp",
+    tags: ["Mobile", "Protótipo", "Dados simulados"],
+    marks: ["voz", "movimento", "cor", "grade"],
+    figures: [],
+  },
+  {
+    slug: "look-at-function",
+    title: "LookAtFunction",
+    description:
+      "Experimento em Rust com a função look-at das câmeras 3D: vetores, matrizes 4×4 e as duas direções, da câmera para o mundo e do mundo para a câmera.",
+    url: github("LookAtFunction"),
+    href: "https://github.com/L-0-W/LookAtFunction",
+    linkLabel: "Código",
+    icon: "type",
+    accent: "blue",
+    motif: "plain",
+    visibility: "publico",
+    repos: [open("LookAtFunction")],
+    poster: "pin",
+    tags: ["Gráficos", "Rust", "Experimento"],
+    marks: ["medida", "grade", "movimento", "prova"],
+    figures: [],
+  },
+  {
+    slug: "reactshop-cart-explorer",
+    title: "ReactShop",
+    description:
+      "Mini e-commerce em React e TypeScript sobre a Fake Store API: listagem, detalhes, filtro por categoria na URL, carrinho com Context API, favoritos e layout mobile-first com shadcn/ui.",
+    url: github("reactshop-cart-explorer"),
+    href: "https://github.com/L-0-W/reactshop-cart-explorer",
+    linkLabel: "Código",
+    icon: "clipboard",
+    accent: "green",
+    motif: "hatch",
+    visibility: "publico",
+    repos: [open("reactshop-cart-explorer")],
+    poster: "sheet",
+    tags: ["Front-end", "React", "Estudo"],
+    marks: ["grade", "cor", "tipo", "prova"],
+    figures: [],
+  },
+  {
+    slug: "ai-persona",
+    title: "AI Persona",
+    description:
+      "Experimento com a Gemini Live API, do Google: personagens de IA com voz, áudio e vídeo em tempo real, cada uma em seu processo e ligadas a uma página web por WebSocket.",
+    url: sealedUrl("AI_Persona"),
+    href: "#",
+    icon: "bell",
+    accent: "ochre",
+    motif: "dots",
+    visibility: "privado",
+    repos: [closed("AI_Persona")],
+    poster: "lamp",
+    tags: ["IA", "Python", "Experimento"],
+    marks: ["voz", "movimento", "prova", "medida"],
+    figures: [],
+  },
+  {
+    slug: "itau-java-api",
+    title: "Itaú Java API",
+    description:
+      "API de transações e estatísticas em Java com Spring Boot, feita como desafio técnico de back-end.",
+    url: github("Itau_Java_API"),
+    href: "https://github.com/L-0-W/Itau_Java_API",
+    linkLabel: "Código",
+    icon: "clipboard",
+    accent: "red",
+    motif: "plain",
+    visibility: "publico",
+    repos: [open("Itau_Java_API")],
+    poster: "sheet",
+    tags: ["Back-end", "Java", "Desafio"],
+    marks: ["medida", "prova", "grade", "voz"],
+    figures: [],
+  },
+  {
+    slug: "cli-books",
+    title: "CLI Books",
+    description:
+      "Aplicação de livros em Java com Spring Boot, dividida em um módulo de API e um módulo de linha de comando.",
+    url: github("CLI_BOOKS"),
+    href: "https://github.com/L-0-W/CLI_BOOKS",
+    linkLabel: "Código",
+    icon: "book",
+    accent: "teal",
+    motif: "cross",
+    visibility: "publico",
+    repos: [open("CLI_BOOKS")],
+    poster: "folio",
+    tags: ["Java", "Spring Boot", "Estudo"],
+    marks: ["tipo", "grade", "prova", "voz"],
+    figures: [],
+  },
+  {
+    slug: "trabalho-ed-final",
+    title: "Estruturas de Dados",
+    description:
+      "Estruturas de dados feitas à mão em Java (árvore AVL, árvore B e vetor), com relatórios que comparam o tempo de inserção, busca e ordenação.",
+    url: github("trabalho_ED_final"),
+    href: "https://github.com/L-0-W/trabalho_ED_final",
+    linkLabel: "Código",
+    icon: "notebook",
+    accent: "plum",
+    motif: "hatch",
+    visibility: "publico",
+    repos: [open("trabalho_ED_final")],
+    poster: "sort",
+    tags: ["Algoritmos", "Java", "Faculdade"],
+    marks: ["medida", "grade", "prova", "papel"],
+    figures: [],
+  },
+  {
+    slug: "trabalho-poo",
+    title: "Pedidos e SOLID",
+    description:
+      "Sistema de pedidos e pagamentos em console, em Java, em que cada funcionalidade destaca um princípio SOLID, com Strategy para desconto, frete e pagamento.",
+    url: github("trabalho_poo"),
+    href: "https://github.com/L-0-W/trabalho_poo",
+    linkLabel: "Código",
+    icon: "notebook",
+    accent: "blue",
+    motif: "plain",
+    visibility: "publico",
+    repos: [open("trabalho_poo")],
+    poster: "press",
+    tags: ["POO", "Java", "Faculdade"],
+    marks: ["grade", "prova", "medida", "tipo"],
+    figures: [],
+  },
+  {
+    slug: "folha",
+    title: "Folha",
+    description:
+      "Este site: um portfólio em palco de pôster, em Next.js e TypeScript, com o conteúdo todo dirigido por um único arquivo tipado e uma folha para cada projeto.",
+    url: github("portifolio"),
+    href: "https://github.com/L-0-W/portifolio",
+    linkLabel: "Código",
+    icon: "type",
+    accent: "ochre",
+    motif: "cross",
+    visibility: "publico",
+    repos: [open("portifolio")],
+    poster: "folio",
+    tags: ["Web", "Next.js", "Em evolução"],
+    marks: ["tipo", "grade", "cor", "papel"],
+    figures: [],
+  },
 ];
 
 export type RosterSlot =
@@ -245,6 +688,29 @@ export type RosterSlot =
 
 export const rosterSlots: readonly RosterSlot[] = [
   { kind: "project", slug: "portal-administrativo" },
+  { kind: "project", slug: "grifo" },
+  { kind: "project", slug: "revele-portal" },
+  { kind: "project", slug: "opengl" },
+  { kind: "project", slug: "storage-gram" },
+  { kind: "project", slug: "helpsecure" },
+  { kind: "project", slug: "api-robotica-movel" },
+  { kind: "project", slug: "cloud-streaming" },
+  { kind: "project", slug: "simples-sniffer" },
+  { kind: "project", slug: "twod-math-lib" },
+  { kind: "project", slug: "api-fundacao-guia" },
+  { kind: "project", slug: "allocators" },
+  { kind: "project", slug: "ray-tracer" },
+  { kind: "project", slug: "red4api" },
+  { kind: "project", slug: "revele-automacoes" },
+  { kind: "project", slug: "garimpai" },
+  { kind: "project", slug: "look-at-function" },
+  { kind: "project", slug: "reactshop-cart-explorer" },
+  { kind: "project", slug: "ai-persona" },
+  { kind: "project", slug: "itau-java-api" },
+  { kind: "project", slug: "cli-books" },
+  { kind: "project", slug: "trabalho-ed-final" },
+  { kind: "project", slug: "trabalho-poo" },
+  { kind: "project", slug: "folha" },
 ];
 
 export const writings: Writing[] = [];

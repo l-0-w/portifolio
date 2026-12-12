@@ -7,6 +7,9 @@ import { projectPath } from "@/lib/projects";
 import {
   buildRoster,
   initialSelection,
+  pageCount,
+  pageItems,
+  pageOf,
   selectRoster,
   selectedProject,
   type RosterItem,
@@ -30,6 +33,8 @@ export function Roster({
 function RosterView({ items }: { items: RosterItem[] }) {
   const plateRef = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState(() => initialSelection(items));
+  const [page, setPage] = useState(() => pageOf(items, initialSelection(items)));
+  const pages = pageCount(items);
   const project = selectedProject(items, selectedId);
 
   function choose(id: string) {
@@ -61,7 +66,7 @@ function RosterView({ items }: { items: RosterItem[] }) {
         </filter>
       </svg>
       <ul className="roster-grid">
-        {items.map((item) => (
+        {pageItems(items, page).map((item) => (
           <li key={item.id}>
             {item.kind === "project" ? (
               <ProjectPortrait
@@ -75,6 +80,32 @@ function RosterView({ items }: { items: RosterItem[] }) {
           </li>
         ))}
       </ul>
+      {pages > 1 ? (
+        <nav className="roster-pager" aria-label="Páginas do elenco">
+          <button
+            type="button"
+            className="roster-pager-btn"
+            aria-label="Página anterior"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <p className="roster-pager-count" aria-live="polite">
+            <span className="sr-only">Página </span>
+            {page + 1} / {pages}
+          </p>
+          <button
+            type="button"
+            className="roster-pager-btn"
+            aria-label="Próxima página"
+            disabled={page === pages - 1}
+            onClick={() => setPage(page + 1)}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </nav>
+      ) : null}
       <div
         ref={plateRef}
         id="projeto-em-foco"

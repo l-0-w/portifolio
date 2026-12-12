@@ -392,6 +392,59 @@ button {
   color: #e7b2a4;
 }
 
+.repos {
+  margin: 1.35rem 0 0;
+  color: var(--sheet);
+  font-family: var(--sans);
+}
+
+.repos-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.repos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repos-list li > a,
+.repos-list li > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid color-mix(in srgb, var(--sheet) 55%, transparent);
+  border-radius: 2px;
+  color: var(--sheet);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.repos-list li > a:hover {
+  border-color: #e7b2a4;
+  color: #e7b2a4;
+}
+
+.repos-list li > span {
+  border-style: dashed;
+  color: color-mix(in srgb, var(--sheet) 74%, transparent);
+}
+
+.repos-note {
+  margin: 0.7rem 0 0;
+  color: color-mix(in srgb, var(--sheet) 74%, transparent);
+  font-size: 0.86rem;
+}
+
 .plates {
   display: flex;
   flex-direction: column;

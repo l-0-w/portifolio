@@ -80,6 +80,8 @@
   line-height: 1.15;
   text-align: center;
   text-transform: uppercase;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .roster-card[aria-pressed="true"] {
@@ -393,9 +395,18 @@
 
   .roster-plate {
     order: 0;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .roster-pager {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .roster-grid {
+    grid-column: 1;
+    grid-row: 1;
     position: relative;
     z-index: 2;
     align-content: start;
@@ -467,6 +478,86 @@
   .roster-card,
   .roster-face,
   .chamfer {
+    transition: none;
+  }
+}
+
+/* Adesivo de visibilidade: o público é papel com contorno, o privado é tinta. */
+.stickers li.sticker-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stickers li.sticker-visibility.is-publico {
+  background: var(--sheet);
+  box-shadow: 3px 3px 0 var(--ink);
+  outline: 1.5px solid var(--ink);
+  outline-offset: -1.5px;
+  color: var(--ink);
+}
+
+.stickers li.sticker-visibility.is-privado {
+  background: var(--ink);
+  box-shadow: 3px 3px 0 var(--oxblood);
+  color: var(--sheet);
+}
+
+/* Páginas da grade 4×4 */
+.roster-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+
+.roster-pager-count {
+  min-width: 3.4rem;
+  margin: 0;
+  color: var(--sheet);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.roster-pager-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--sheet);
+  box-shadow: 3px 3px 0 var(--oxblood);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 1.4rem;
+  line-height: 1;
+  transition:
+    transform 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.roster-pager-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--oxblood);
+}
+
+.roster-pager-btn:disabled {
+  background: color-mix(in srgb, var(--sheet) 30%, transparent);
+  box-shadow: none;
+  color: color-mix(in srgb, var(--sheet) 60%, transparent);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster-pager-btn {
     transition: none;
   }
 }

@@ -60,3 +60,23 @@ export function selectedProject(
   }
   return item.project;
 }
+
+/** A grade tem 4×4 retratos por página. */
+export const rosterPageSize = 16;
+
+export function pageCount(items: readonly RosterItem[]): number {
+  return Math.max(1, Math.ceil(items.length / rosterPageSize));
+}
+
+export function pageItems(
+  items: readonly RosterItem[],
+  page: number,
+): RosterItem[] {
+  const safe = Math.min(Math.max(page, 0), pageCount(items) - 1);
+  return items.slice(safe * rosterPageSize, (safe + 1) * rosterPageSize);
+}
+
+export function pageOf(items: readonly RosterItem[], id: string): number {
+  const index = items.findIndex((item) => item.id === id);
+  return index < 0 ? 0 : Math.floor(index / rosterPageSize);
+}

@@ -1,6 +1,6 @@
 import { CraftMarks } from "@/components/roster/marks";
 import { Poster } from "@/components/roster/poster";
-import type { Project } from "@/content/portfolio";
+import { visibilityLabel, type Project } from "@/content/portfolio";
 import { anchorProps } from "@/lib/links";
 import Link from "next/link";
 
@@ -30,6 +30,9 @@ export function Plate({
       <Poster id={project.poster} />
       <div className="plate-copy">
         <ul className="stickers" aria-label="Atributos">
+          <li className={`sticker-visibility is-${project.visibility}`}>
+            {visibilityLabel[project.visibility]}
+          </li>
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
