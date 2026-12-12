@@ -1,10 +1,12 @@
 import { InlineText } from "@/components/inline-text";
+import { Poster } from "@/components/roster/poster";
 import { SocialLinks } from "@/components/social-links";
 import { profile } from "@/content/portfolio";
 
 export function Intro() {
   return (
     <header className="intro plate-hero mast">
+      <Poster id="folio" />
       <div className="plate-copy">
         <p className="mast-kicker">{profile.kicker}</p>
         <ul className="stickers" aria-label="Ofício">

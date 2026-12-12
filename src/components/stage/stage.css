@@ -13,6 +13,25 @@
   min-height: 0;
 }
 
+/* O livro aberto: no topo da chapa no telefone, na coluna da esquerda no desktop. */
+.mast .poster-slot {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 15rem;
+  padding: 1rem 0 0;
+}
+
+.mast .poster-slot .poster {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
 .mast .plate-copy {
   width: auto;
   margin-left: 0;
@@ -262,9 +281,27 @@
 }
 
 @media (min-width: 720px) {
+  .mast.plate-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 23.5rem) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
   .mast.plate-hero,
   .mast .plate-copy {
     min-height: 24rem;
+  }
+
+  .mast .poster-slot {
+    width: auto;
+    height: auto;
+    align-items: center;
+    padding: 1rem 0 1rem 1.2rem;
+  }
+
+  .mast .poster-slot .poster {
+    width: 100%;
+    max-height: 24rem;
   }
 
   .mast .plate-copy {
