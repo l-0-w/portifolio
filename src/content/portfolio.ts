@@ -36,7 +36,15 @@ export type ProjectIcon =
   | "grid"
   | "bell"
   | "notebook"
-  | "type";
+  | "type"
+  | "cube"
+  | "chip"
+  | "terminal"
+  | "network"
+  | "database"
+  | "cart"
+  | "coffee"
+  | "chat";
 
 export type Wash =
   | "verdigris"
@@ -108,7 +116,7 @@ export type Project = {
   icon: ProjectIcon;
   accent: Accent;
   motif: Motif;
-  mark?: "novo";
+  mark?: "novo" | "destaque";
   visibility: Visibility;
   repos: readonly Repo[];
   poster: PosterId;
@@ -144,6 +152,8 @@ export const statusLabel: Record<ReadingStatus, string> = {
   lido: "Lido",
 };
 
+export const writings: Writing[] = [];
+
 export const profile = {
   name: "Luiz Felipe",
   kicker: "Folha pessoal",
@@ -155,17 +165,21 @@ export const profile = {
   paragraphs: [
     [
       {
-        text: "Criou sistemas de suporte e controle administrativo em diferentes empresas e levantou requisitos de pequenas empresas para criar soluções agradáveis. Estuda e gosta bastante de computação gráfica e de programação de sistemas.",
+        text: "Trabalhou na Revele Cosméticos, na Revele PRO e na CodigoUP, criando sistemas de suporte e controle administrativo, e levantou requisitos de pequenas empresas para criar soluções agradáveis. Estuda e gosta bastante de computação gráfica e de programação de sistemas.",
       },
     ],
     [
       { text: "Também gosta de ler " },
       { text: "livros", href: "#lendo" },
-      {
-        text: " sobre a área, de conhecer tecnologias novas e de escrever ",
-      },
-      { text: "artigos", href: "#escrituras" },
-      { text: " sobre descobertas e feitos." },
+      ...(writings.length > 0
+        ? [
+            {
+              text: " sobre a área, de conhecer tecnologias novas e de escrever ",
+            },
+            { text: "artigos", href: "#escrituras" },
+            { text: " sobre descobertas e feitos." },
+          ]
+        : [{ text: " sobre a área e de conhecer tecnologias novas." }]),
     ],
   ] satisfies InlinePart[][],
 };
@@ -173,18 +187,19 @@ export const profile = {
 export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/feed/",
+    href: "https://www.linkedin.com/in/luiz-felipe-oliveira-520578331/",
     icon: "linkedin",
   },
   { label: "GitHub", href: "https://github.com/L-0-W", icon: "github" },
   { label: "E-mail", href: "mailto:fluiz7880@gmail.com", icon: "mail" },
 ];
 
-export const sections = [
+/** A aba Escrituras só aparece quando existe uma escritura para ler. */
+const allSections = [
   {
     id: "projetos",
     label: "Projetos",
-    dek: "Peças recentes, do desenho à publicação.",
+    dek: "Os maiores primeiro; na segunda página ficam os estudos e os exercícios.",
   },
   {
     id: "escrituras",
@@ -198,7 +213,11 @@ export const sections = [
   },
 ] as const;
 
-export type SectionId = (typeof sections)[number]["id"];
+export type SectionId = (typeof allSections)[number]["id"];
+
+export const sections = allSections.filter(
+  (section) => section.id !== "escrituras" || writings.length > 0,
+);
 
 const open = (name: string): Repo => ({
   name,
@@ -274,12 +293,35 @@ export const projects: Project[] = [
     icon: "notebook",
     accent: "plum",
     motif: "cross",
+    mark: "destaque",
     visibility: "privado",
     repos: [closed("brain-study")],
     poster: "folio",
     tags: ["Estudo", "Monorepo", "Em evolução"],
     marks: ["grade", "movimento", "prova", "papel"],
-    figures: [],
+    figures: [
+      {
+        src: "/projetos/grifo-mesa.webp",
+        alt: "A Mesa de estudos vazia, com uma coruja e a pergunta 'O que vamos estudar?'.",
+        title: "A Mesa",
+        description:
+          "Começa vazia: livros, vídeos, blogs e artigos entram e o que tem algo em comum se liga sozinho.",
+      },
+      {
+        src: "/projetos/grifo-grafo.webp",
+        alt: "A Mesa com oito nós de estudo ligados por linhas tracejadas, como Sistemas operacionais, Memória virtual, Redes e Ray tracing.",
+        title: "O grafo",
+        description:
+          "Cada tema vira um nó, e as ligações montam o mapa do que se estuda.",
+      },
+      {
+        src: "/projetos/grifo-ficha.webp",
+        alt: "A ficha de um nó chamado Sistemas operacionais, com o estado de estudo, ligações, livros, notas, etiquetas e links.",
+        title: "A ficha",
+        description:
+          "Cada nó tem estado de estudo, livros, notas, etiquetas e links.",
+      },
+    ],
   },
   {
     slug: "revele-portal",
@@ -291,6 +333,7 @@ export const projects: Project[] = [
     icon: "grid",
     accent: "teal",
     motif: "hatch",
+    mark: "destaque",
     visibility: "privado",
     repos: [
       closed("RevelePortal-Backend"),
@@ -310,9 +353,10 @@ export const projects: Project[] = [
     url: github("opengl"),
     href: "https://github.com/L-0-W/opengl",
     linkLabel: "Código",
-    icon: "grid",
+    icon: "cube",
     accent: "blue",
     motif: "cross",
+    mark: "destaque",
     visibility: "publico",
     repos: [open("opengl")],
     poster: "pin",
@@ -328,7 +372,7 @@ export const projects: Project[] = [
     url: github("storage_gram"),
     href: "https://github.com/L-0-W/storage_gram",
     linkLabel: "Código",
-    icon: "book",
+    icon: "terminal",
     accent: "red",
     motif: "dots",
     visibility: "publico",
@@ -363,7 +407,7 @@ export const projects: Project[] = [
       "Back-end em Rust (Axum e Tokio) para um robô móvel: login com Argon2 e tokens assinados, SQLite, streaming de câmera por WebSocket e reconhecimento facial com modelos ONNX.",
     url: sealedUrl("API_ROBOTICA_MOVEL"),
     href: "#",
-    icon: "bell",
+    icon: "chip",
     accent: "ochre",
     motif: "cross",
     visibility: "privado",
@@ -380,7 +424,7 @@ export const projects: Project[] = [
       "Experimento de tela remota: o cliente captura a tela, converte as cores, codifica em H.264 e envia por WebTransport e QUIC a um servidor concorrente em Rust. Usa certificados autoassinados, só para teste.",
     url: sealedUrl("cloudex · cloud_server · cloud_apps"),
     href: "#",
-    icon: "grid",
+    icon: "network",
     accent: "blue",
     motif: "dots",
     visibility: "privado",
@@ -398,7 +442,7 @@ export const projects: Project[] = [
     url: github("simples_sniffer"),
     href: "https://github.com/L-0-W/simples_sniffer",
     linkLabel: "Código",
-    icon: "bell",
+    icon: "network",
     accent: "red",
     motif: "hatch",
     visibility: "publico",
@@ -434,7 +478,7 @@ export const projects: Project[] = [
     url: "3 repositórios · github.com/L-0-W",
     href: "https://github.com/L-0-W/API_FUNDACAO_GUIA",
     linkLabel: "Código da API",
-    icon: "clipboard",
+    icon: "database",
     accent: "green",
     motif: "dots",
     visibility: "publico",
@@ -456,7 +500,7 @@ export const projects: Project[] = [
     url: github("allocators"),
     href: "https://github.com/L-0-W/allocators",
     linkLabel: "Código",
-    icon: "type",
+    icon: "chip",
     accent: "plum",
     motif: "plain",
     visibility: "publico",
@@ -474,7 +518,7 @@ export const projects: Project[] = [
     url: github("color_image_creator"),
     href: "https://github.com/L-0-W/color_image_creator",
     linkLabel: "Código",
-    icon: "grid",
+    icon: "cube",
     accent: "ochre",
     motif: "dots",
     visibility: "publico",
@@ -492,7 +536,7 @@ export const projects: Project[] = [
     url: github("RED4api"),
     href: "https://github.com/L-0-W/RED4api",
     linkLabel: "Código",
-    icon: "type",
+    icon: "terminal",
     accent: "red",
     motif: "cross",
     visibility: "publico",
@@ -509,7 +553,7 @@ export const projects: Project[] = [
       "Bots e scripts para o varejo: robô de estoque que consolida faltantes e compras, automação de WhatsApp, rotina em Python que acha clientes inativos nas planilhas de vendas e uma landing page institucional.",
     url: sealedUrl("Revele-Sistemas · revele_lading_page"),
     href: "#",
-    icon: "bell",
+    icon: "terminal",
     accent: "teal",
     motif: "plain",
     visibility: "privado",
@@ -526,7 +570,7 @@ export const projects: Project[] = [
       "Protótipo de app mobile de chat com IA para lojistas, em Expo e HeroUI Native, com animações em Reanimated e dados simulados. O agente e a integração com o Bling ainda não existem.",
     url: sealedUrl("garimpai-cui"),
     href: "#",
-    icon: "bell",
+    icon: "chat",
     accent: "plum",
     motif: "hatch",
     visibility: "privado",
@@ -544,7 +588,7 @@ export const projects: Project[] = [
     url: github("LookAtFunction"),
     href: "https://github.com/L-0-W/LookAtFunction",
     linkLabel: "Código",
-    icon: "type",
+    icon: "cube",
     accent: "blue",
     motif: "plain",
     visibility: "publico",
@@ -562,7 +606,7 @@ export const projects: Project[] = [
     url: github("reactshop-cart-explorer"),
     href: "https://github.com/L-0-W/reactshop-cart-explorer",
     linkLabel: "Código",
-    icon: "clipboard",
+    icon: "cart",
     accent: "green",
     motif: "hatch",
     visibility: "publico",
@@ -570,7 +614,29 @@ export const projects: Project[] = [
     poster: "sheet",
     tags: ["Front-end", "React", "Estudo"],
     marks: ["grade", "cor", "tipo", "prova"],
-    figures: [],
+    figures: [
+      {
+        src: "/projetos/reactshop-loja.webp",
+        alt: "Página inicial da ReactShop, com o título de boas-vindas, o filtro por categoria e a fileira de itens mais comprados.",
+        title: "A loja",
+        description:
+          "A vitrine lista os produtos da Fake Store API, com favoritos e um filtro por categoria.",
+      },
+      {
+        src: "/projetos/reactshop-produto.webp",
+        alt: "Página de um produto, uma jaqueta masculina, com foto, nota, preço, descrição e botão de adicionar ao carrinho.",
+        title: "O produto",
+        description:
+          "Cada produto tem a sua rota, com foto, nota, preço e descrição.",
+      },
+      {
+        src: "/projetos/reactshop-carrinho.webp",
+        alt: "Carrinho com três itens, os botões de quantidade e o resumo do pedido com o total.",
+        title: "O carrinho",
+        description:
+          "O carrinho vive num Context: muda a quantidade, remove itens e soma o total.",
+      },
+    ],
   },
   {
     slug: "ai-persona",
@@ -579,7 +645,7 @@ export const projects: Project[] = [
       "Experimento com a Gemini Live API, do Google: personagens de IA com voz, áudio e vídeo em tempo real, cada uma em seu processo e ligadas a uma página web por WebSocket.",
     url: sealedUrl("AI_Persona"),
     href: "#",
-    icon: "bell",
+    icon: "chat",
     accent: "ochre",
     motif: "dots",
     visibility: "privado",
@@ -597,7 +663,7 @@ export const projects: Project[] = [
     url: github("Itau_Java_API"),
     href: "https://github.com/L-0-W/Itau_Java_API",
     linkLabel: "Código",
-    icon: "clipboard",
+    icon: "coffee",
     accent: "red",
     motif: "plain",
     visibility: "publico",
@@ -651,7 +717,7 @@ export const projects: Project[] = [
     url: github("trabalho_poo"),
     href: "https://github.com/L-0-W/trabalho_poo",
     linkLabel: "Código",
-    icon: "notebook",
+    icon: "coffee",
     accent: "blue",
     motif: "plain",
     visibility: "publico",
@@ -690,30 +756,28 @@ export const rosterSlots: readonly RosterSlot[] = [
   { kind: "project", slug: "portal-administrativo" },
   { kind: "project", slug: "grifo" },
   { kind: "project", slug: "revele-portal" },
+  { kind: "project", slug: "api-fundacao-guia" },
   { kind: "project", slug: "opengl" },
   { kind: "project", slug: "storage-gram" },
   { kind: "project", slug: "helpsecure" },
   { kind: "project", slug: "api-robotica-movel" },
   { kind: "project", slug: "cloud-streaming" },
-  { kind: "project", slug: "simples-sniffer" },
-  { kind: "project", slug: "twod-math-lib" },
-  { kind: "project", slug: "api-fundacao-guia" },
-  { kind: "project", slug: "allocators" },
-  { kind: "project", slug: "ray-tracer" },
-  { kind: "project", slug: "red4api" },
   { kind: "project", slug: "revele-automacoes" },
   { kind: "project", slug: "garimpai" },
-  { kind: "project", slug: "look-at-function" },
   { kind: "project", slug: "reactshop-cart-explorer" },
+  { kind: "project", slug: "simples-sniffer" },
+  { kind: "project", slug: "twod-math-lib" },
+  { kind: "project", slug: "red4api" },
+  { kind: "project", slug: "folha" },
+  { kind: "project", slug: "allocators" },
+  { kind: "project", slug: "ray-tracer" },
+  { kind: "project", slug: "look-at-function" },
   { kind: "project", slug: "ai-persona" },
   { kind: "project", slug: "itau-java-api" },
   { kind: "project", slug: "cli-books" },
   { kind: "project", slug: "trabalho-ed-final" },
   { kind: "project", slug: "trabalho-poo" },
-  { kind: "project", slug: "folha" },
 ];
-
-export const writings: Writing[] = [];
 
 export const readings: Reading[] = [
   {

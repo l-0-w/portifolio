@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { profile, readings, socialLinks, writings } from "../content/portfolio.ts";
+import {
+  profile,
+  readings,
+  sections,
+  socialLinks,
+  writings,
+} from "../content/portfolio.ts";
 import {
   dateMark,
   initialPick,
@@ -63,12 +69,16 @@ describe("fólio", () => {
       part.href ? [part.href] : [],
     );
     assert.ok(hrefs.includes("#lendo"));
-    assert.ok(hrefs.includes("#escrituras"));
+    assert.equal(hrefs.includes("#escrituras"), writings.length > 0);
+    assert.equal(
+      sections.some((section) => section.id === "escrituras"),
+      writings.length > 0,
+    );
 
     assert.deepEqual(
       socialLinks.map((link) => [link.icon, link.href]),
       [
-        ["linkedin", "https://www.linkedin.com/feed/"],
+        ["linkedin", "https://www.linkedin.com/in/luiz-felipe-oliveira-520578331/"],
         ["github", "https://github.com/L-0-W"],
         ["mail", "mailto:fluiz7880@gmail.com"],
       ],

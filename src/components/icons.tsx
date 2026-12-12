@@ -120,6 +120,86 @@ function TypeMark() {
   );
 }
 
+function CubeMark() {
+  return (
+    <Mark>
+      <path className="glyph-fill" d="M20 5l14 7-14 7-14-7z" />
+      <path d="M20 5l14 7v16l-14 7-14-7V12zM6 12l14 7 14-7M20 19v16" />
+    </Mark>
+  );
+}
+
+function ChipMark() {
+  return (
+    <Mark>
+      <rect className="glyph-fill" x="11" y="11" width="18" height="18" rx="2" />
+      <rect x="11" y="11" width="18" height="18" rx="2" />
+      <path d="M16 6v5M24 6v5M16 29v5M24 29v5M6 16h5M6 24h5M29 16h5M29 24h5" />
+    </Mark>
+  );
+}
+
+function TerminalMark() {
+  return (
+    <Mark>
+      <rect className="glyph-fill" x="5" y="8" width="30" height="24" rx="3" />
+      <rect x="5" y="8" width="30" height="24" rx="3" />
+      <path d="M12 16l5 4-5 4M20 26h8" />
+    </Mark>
+  );
+}
+
+function NetworkMark() {
+  return (
+    <Mark>
+      <circle className="glyph-fill" cx="20" cy="11" r="5" />
+      <circle cx="20" cy="11" r="5" />
+      <circle cx="9" cy="30" r="5" />
+      <circle cx="31" cy="30" r="5" />
+      <path d="M17 15l-6 11M23 15l6 11M14 30h12" />
+    </Mark>
+  );
+}
+
+function DatabaseMark() {
+  return (
+    <Mark>
+      <ellipse className="glyph-fill" cx="20" cy="11" rx="12" ry="5" />
+      <ellipse cx="20" cy="11" rx="12" ry="5" />
+      <path d="M8 11v18c0 3 5.4 5 12 5s12-2 12-5V11M8 20c0 3 5.4 5 12 5s12-2 12-5" />
+    </Mark>
+  );
+}
+
+function CartMark() {
+  return (
+    <Mark>
+      <path className="glyph-fill" d="M12 12h21l-3 12H15z" />
+      <path d="M5 7h5l5 17h15l3-12H12" />
+      <circle cx="16" cy="31" r="2.5" />
+      <circle cx="28" cy="31" r="2.5" />
+    </Mark>
+  );
+}
+
+function CoffeeMark() {
+  return (
+    <Mark>
+      <path className="glyph-fill" d="M8 15h20v11a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" />
+      <path d="M8 15h20v11a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6zM28 18h3a3 3 0 0 1 0 6h-3M14 6v5M21 6v5" />
+    </Mark>
+  );
+}
+
+function ChatMark() {
+  return (
+    <Mark>
+      <path className="glyph-fill" d="M7 9h26v17H20l-7 6v-6H7z" />
+      <path d="M7 9h26v17H20l-7 6v-6H7zM13 15h14M13 20h9" />
+    </Mark>
+  );
+}
+
 export const projectIcons: Record<ProjectIcon, ComponentType> = {
   book: BookMark,
   clipboard: ClipboardMark,
@@ -127,4 +207,12 @@ export const projectIcons: Record<ProjectIcon, ComponentType> = {
   bell: BellMark,
   notebook: NotebookMark,
   type: TypeMark,
+  cube: CubeMark,
+  chip: ChipMark,
+  terminal: TerminalMark,
+  network: NetworkMark,
+  database: DatabaseMark,
+  cart: CartMark,
+  coffee: CoffeeMark,
+  chat: ChatMark,
 };

@@ -24,6 +24,7 @@ export function Plate({
   bleed?: boolean;
 }) {
   const Title = titleAs;
+  const longestWord = Math.max(...project.title.split(" ").map((w) => w.length));
 
   return (
     <div className={`plate-hero accent-${project.accent}${bleed ? " is-bleed" : ""}`}>
@@ -39,7 +40,7 @@ export function Plate({
         </ul>
         <div className="plate-foot">
           <p className="plate-lead">{project.description}</p>
-          <Title className="plate-name">{project.title}</Title>
+          <Title className={`plate-name${longestWord >= 12 ? " is-long" : ""}`}>{project.title}</Title>
           <div className="plate-actions">
             <CraftMarks marks={project.marks} />
             {action ? <Chamfer action={action} title={project.title} /> : null}

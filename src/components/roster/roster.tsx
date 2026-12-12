@@ -147,7 +147,11 @@ function ProjectPortrait({
       aria-controls="projeto-em-foco"
       onClick={() => onChoose(item.id)}
     >
-      {item.fresh ? <span className="roster-ribbon">Novo</span> : null}
+      {item.project.mark ? (
+        <span className="roster-ribbon">
+          {item.project.mark === "novo" ? "Novo" : "Destaque"}
+        </span>
+      ) : null}
       <span className={`roster-face motif-${item.project.motif}`}>
         <Icon />
       </span>

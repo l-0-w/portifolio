@@ -269,7 +269,7 @@
   background: var(--sheet);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 0.98rem;
   font-style: italic;
   line-height: 1.4;
@@ -291,6 +291,10 @@
   letter-spacing: -0.05em;
   line-height: 0.8;
   text-wrap: balance;
+}
+
+.plate-name.is-long {
+  font-size: clamp(2rem, 11.5cqi, 6rem);
 }
 
 .plate-actions {
