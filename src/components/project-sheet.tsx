@@ -1,5 +1,6 @@
 import { Plate as ProjectPlate } from "@/components/roster/plate";
 import type { Project, ProjectFigure } from "@/content/portfolio";
+import { anchorProps } from "@/lib/links";
 import { externalLink, projectsSectionHref } from "@/lib/projects";
 import Link from "next/link";
 
@@ -22,9 +23,8 @@ export function ProjectSheet({ project }: { project: Project }) {
             : null
         }
       />
-      {project.figures.length === 0 ? (
-        <p className="empty">As gravuras deste projeto ainda não foram impressas.</p>
-      ) : (
+      <RepoList project={project} />
+      {project.figures.length === 0 ? null : (
         <ul className="plates">
           {project.figures.map((figure) => (
             <li key={figure.src}>
@@ -34,6 +34,37 @@ export function ProjectSheet({ project }: { project: Project }) {
         </ul>
       )}
     </article>
+  );
+}
+
+function RepoList({ project }: { project: Project }) {
+  const isPrivate = project.visibility === "privado";
+
+  return (
+    <section className="repos" aria-labelledby="repos-title">
+      <h2 id="repos-title" className="repos-title">
+        {project.repos.length > 1 ? "Repositórios" : "Repositório"}
+      </h2>
+      <ul className="repos-list">
+        {project.repos.map((repo) => (
+          <li key={repo.name}>
+            {repo.href ? (
+              <a href={repo.href} {...anchorProps(repo.href)}>
+                {repo.name}
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            ) : (
+              <span>{repo.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {isPrivate ? (
+        <p className="repos-note">
+          Código fechado: o repositório é privado e fica sem link.
+        </p>
+      ) : null}
+    </section>
   );
 }
 

@@ -59,9 +59,8 @@ describe("projetos", () => {
     }
   });
 
-  it("publica gravura com título, descrição e arquivo", () => {
+  it("publica gravura, quando houver, com título, descrição e arquivo", () => {
     for (const project of projects) {
-      assert.ok(project.figures.length > 0, project.slug);
       for (const figure of project.figures) {
         assert.ok(figure.title.trim(), `${project.slug} título`);
         assert.ok(figure.description.trim(), `${project.slug} descrição`);
@@ -74,5 +73,40 @@ describe("projetos", () => {
         );
       }
     }
+  });
+
+  it("marca cada projeto como público ou privado e só linka o público", () => {
+    for (const project of projects) {
+      assert.ok(project.repos.length > 0, `${project.slug} repositórios`);
+      for (const repo of project.repos) {
+        assert.ok(repo.name.trim(), `${project.slug} nome do repositório`);
+      }
+      if (project.visibility === "publico") {
+        assert.equal(externalLink(project)?.href, project.href, project.slug);
+        for (const repo of project.repos) {
+          assert.match(repo.href ?? "", /^https:\/\/github\.com\/L-0-W\//, project.slug);
+        }
+      } else {
+        assert.equal(project.visibility, "privado", project.slug);
+        assert.equal(externalLink(project), null, `${project.slug} sem link`);
+        for (const repo of project.repos) {
+          assert.equal(repo.href, undefined, `${project.slug} ${repo.name}`);
+        }
+      }
+    }
+  });
+
+  it("não repete repositório entre projetos", () => {
+    const names = projects.flatMap((project) =>
+      project.repos.map((repo) => repo.name),
+    );
+    assert.equal(new Set(names).size, names.length);
+  });
+
+  it("cobre os 31 repositórios do GitHub, menos o do perfil", () => {
+    assert.equal(
+      projects.reduce((total, project) => total + project.repos.length, 0),
+      31,
+    );
   });
 });

@@ -9,6 +9,10 @@ import {
 import {
   buildRoster,
   initialSelection,
+  pageCount,
+  pageItems,
+  pageOf,
+  rosterPageSize,
   selectRoster,
   selectedProject,
 } from "./roster.ts";
@@ -16,11 +20,9 @@ import {
 describe("elenco", () => {
   const items = buildRoster(projects, rosterSlots);
 
-  it("publica só o portal", () => {
-    assert.deepEqual(
-      items.map((item) => item.id),
-      ["portal-administrativo"],
-    );
+  it("põe todos os projetos no elenco, com o portal na frente", () => {
+    assert.equal(items.length, projects.length);
+    assert.equal(items[0].id, "portal-administrativo");
     for (const project of projects) {
       const found = items.find((item) => item.id === project.slug);
       assert.equal(found?.kind, "project");
@@ -74,5 +76,24 @@ describe("elenco", () => {
       }
       assert.ok(posterIds.includes(project.poster), project.poster);
     }
+  });
+
+  it("separa a grade em páginas de 4×4 sem perder nem repetir ninguém", () => {
+    assert.equal(rosterPageSize, 16);
+    const pages = pageCount(items);
+    assert.equal(pages, Math.ceil(items.length / 16));
+    const ids = Array.from({ length: pages }, (_, page) =>
+      pageItems(items, page).map((item) => item.id),
+    ).flat();
+    assert.deepEqual(ids, items.map((item) => item.id));
+    assert.ok(pageItems(items, 0).length <= 16);
+  });
+
+  it("segura a página fora do intervalo e acha a página de cada retrato", () => {
+    assert.deepEqual(pageItems(items, -3), pageItems(items, 0));
+    assert.deepEqual(pageItems(items, 99), pageItems(items, pageCount(items) - 1));
+    assert.equal(pageOf(items, items[0].id), 0);
+    assert.equal(pageOf(items, items[items.length - 1].id), pageCount(items) - 1);
+    assert.equal(pageOf(items, "ausente"), 0);
   });
 });
