@@ -7,12 +7,14 @@ export function FolioSpread<T extends PickItem>({
   items,
   liveId,
   initialId,
+  gridClassName,
   renderCard,
   renderPlate,
 }: {
   items: readonly T[];
   liveId: string;
   initialId?: string;
+  gridClassName?: string;
   renderCard: (item: T, pressed: boolean) => ReactNode;
   renderPlate: (item: T) => ReactNode;
 }) {
@@ -43,7 +45,10 @@ export function FolioSpread<T extends PickItem>({
 
   return (
     <div className="folio-spread">
-      <ul className="folio-grid" onClick={onPick}>
+      <ul
+        className={gridClassName ? `folio-grid ${gridClassName}` : "folio-grid"}
+        onClick={onPick}
+      >
         {items.map((item) => (
           <li key={item.id} data-pick={item.id}>
             {renderCard(item, item.id === selectedId)}

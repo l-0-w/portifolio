@@ -1,9 +1,11 @@
 "use client";
 
 import { ReadingList } from "@/components/reading-list";
+import { TechBoard } from "@/components/tech/tech-board";
 import { Roster } from "@/components/roster/roster";
 import { WritingList } from "@/components/writing-list";
 import {
+  platforms,
   projects,
   readings,
   rosterSlots,
@@ -126,7 +128,7 @@ export function PortfolioTabs() {
         aria-labelledby={`tab-${section.id}`}
         className="panel"
       >
-        <p className="dek">{section.dek}</p>
+        {section.dek ? <p className="dek">{section.dek}</p> : null}
         {section.id === "projetos" ? (
           <Roster projects={projects} slots={rosterSlots} />
         ) : null}
@@ -134,6 +136,9 @@ export function PortfolioTabs() {
           <WritingList writings={writings} />
         ) : null}
         {section.id === "lendo" ? <ReadingList readings={readings} /> : null}
+        {section.id === "tecnologias" ? (
+          <TechBoard platforms={platforms} />
+        ) : null}
       </div>
     </section>
   );

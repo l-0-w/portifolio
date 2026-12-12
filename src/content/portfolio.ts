@@ -184,48 +184,92 @@ export const profile = {
   ] satisfies InlinePart[][],
 };
 
-export type StackGroup = {
-  label: string;
+export const platformIds = [
+  "web",
+  "sistemas",
+  "graficos",
+  "backend",
+  "mobile",
+  "devops",
+  "nuvem",
+  "ferramentas",
+  "explorando",
+] as const;
+
+export type PlatformId = (typeof platformIds)[number];
+
+export type Platform = {
+  id: PlatformId;
+  title: string;
+  lead: string;
+  accent: Accent;
   items: readonly string[];
 };
 
-/** O que está na mão. O último grupo é o que ainda está sendo explorado. */
-export const stack: readonly StackGroup[] = [
+/** O que está na mão, por plataforma. O último grupo é o que ainda se explora. */
+export const platforms: readonly Platform[] = [
   {
-    label: "Linguagens",
-    items: ["C++", "C", "Rust", "Zig", "Java", "TypeScript", "JavaScript", "Python", "GLSL", "Shell"],
+    id: "web",
+    title: "Web",
+    lead: "Interfaces e tudo o que roda no navegador.",
+    accent: "teal",
+    items: ["React", "Next.js", "Vite", "React Router", "Tailwind CSS", "shadcn/ui", "Axios", "TypeScript", "JavaScript"],
   },
   {
-    label: "Sistemas e gráficos",
-    items: ["CMake", "OpenGL", "GLFW", "GLM", "Cargo", "Npcap", "clangd"],
+    id: "sistemas",
+    title: "Sistemas",
+    lead: "Memória, rede e o que fica perto da máquina.",
+    accent: "red",
+    items: ["C", "C++", "Rust", "Zig", "CMake", "Cargo", "Npcap", "clangd"],
   },
   {
-    label: "Back-end",
-    items: ["Rust (Axum, Tokio)", "Spring Boot", "Express", "Hono", "JWT", "Knex", "SQLite", "libSQL"],
+    id: "graficos",
+    title: "Gráficos",
+    lead: "Pixels, câmeras e matrizes feitos à mão.",
+    accent: "blue",
+    items: ["OpenGL", "GLFW", "GLM", "GLSL", "Ray tracing"],
   },
   {
-    label: "Web",
-    items: ["React", "Next.js", "Vite", "React Router", "Tailwind", "shadcn/ui", "Axios"],
+    id: "backend",
+    title: "Back-end",
+    lead: "APIs, bancos e a lógica que fica no servidor.",
+    accent: "ochre",
+    items: ["Java", "Spring Boot", "Node.js", "Express", "Hono", "Axum", "Tokio", "Python", "JWT", "Knex", "SQLite", "libSQL"],
   },
   {
-    label: "Mobile e IoT",
+    id: "mobile",
+    title: "Mobile e IoT",
+    lead: "Apps de celular e firmware que falam em tempo real.",
+    accent: "green",
     items: ["React Native", "Expo", "EAS", "ESP32", "PlatformIO", "WebSocket", "Tauri"],
   },
   {
-    label: "DevOps e testes",
-    items: ["Docker", "Docker Compose", "GitHub Actions", "Jest", "Playwright", "Postman"],
+    id: "devops",
+    title: "DevOps e testes",
+    lead: "Empacotar, testar e colocar no ar.",
+    accent: "plum",
+    items: ["Docker", "Docker Compose", "GitHub Actions", "Git", "Jest", "Playwright", "Postman"],
   },
   {
-    label: "Nuvem",
+    id: "nuvem",
+    title: "Nuvem",
+    lead: "Onde as coisas rodam e ficam hospedadas.",
+    accent: "teal",
     items: ["Google Cloud", "AWS", "Vercel", "Render", "Railway", "Turso", "GitHub Pages"],
   },
   {
-    label: "Ferramentas",
-    items: ["CLion", "IntelliJ", "VS Code", "Neovim", "WSL2", "Claude Code"],
+    id: "ferramentas",
+    title: "Ferramentas",
+    lead: "Editores e o ambiente do dia a dia.",
+    accent: "ochre",
+    items: ["CLion", "IntelliJ", "VS Code", "Neovim", "WSL2", "Claude Code", "Shell"],
   },
   {
-    label: "Explorando",
-    items: ["WebTransport", "QUIC", "Ray tracing", "Gemini Live API", "ONNX"],
+    id: "explorando",
+    title: "Explorando",
+    lead: "O que está na mesa de estudo agora.",
+    accent: "red",
+    items: ["WebTransport", "QUIC", "Gemini Live API", "ONNX"],
   },
 ];
 
@@ -241,21 +285,14 @@ export const socialLinks: SocialLink[] = [
 
 /** A aba Escrituras só aparece quando existe uma escritura para ler. */
 const allSections = [
-  {
-    id: "projetos",
-    label: "Projetos",
-    dek: "Os maiores primeiro; na segunda página ficam os estudos e os exercícios.",
-  },
+  { id: "projetos", label: "Projetos", dek: "" },
   {
     id: "escrituras",
     label: "Escrituras",
     dek: "Notas curtas sobre ofício, tipo e interface.",
   },
-  {
-    id: "lendo",
-    label: "Lendo",
-    dek: "O que está aberto na mesa, e o que já fechou.",
-  },
+  { id: "lendo", label: "Lendo", dek: "" },
+  { id: "tecnologias", label: "Tecnologias", dek: "" },
 ] as const;
 
 export type SectionId = (typeof allSections)[number]["id"];
@@ -801,22 +838,22 @@ export const rosterSlots: readonly RosterSlot[] = [
   { kind: "project", slug: "portal-administrativo" },
   { kind: "project", slug: "grifo" },
   { kind: "project", slug: "revele-portal" },
-  { kind: "project", slug: "api-fundacao-guia" },
   { kind: "project", slug: "opengl" },
   { kind: "project", slug: "storage-gram" },
-  { kind: "project", slug: "helpsecure" },
-  { kind: "project", slug: "api-robotica-movel" },
   { kind: "project", slug: "cloud-streaming" },
-  { kind: "project", slug: "revele-automacoes" },
-  { kind: "project", slug: "garimpai" },
-  { kind: "project", slug: "reactshop-cart-explorer" },
+  { kind: "project", slug: "api-robotica-movel" },
+  { kind: "project", slug: "helpsecure" },
+  { kind: "project", slug: "api-fundacao-guia" },
   { kind: "project", slug: "simples-sniffer" },
   { kind: "project", slug: "twod-math-lib" },
+  { kind: "project", slug: "revele-automacoes" },
   { kind: "project", slug: "red4api" },
-  { kind: "project", slug: "folha" },
   { kind: "project", slug: "allocators" },
   { kind: "project", slug: "ray-tracer" },
   { kind: "project", slug: "look-at-function" },
+  { kind: "project", slug: "garimpai" },
+  { kind: "project", slug: "reactshop-cart-explorer" },
+  { kind: "project", slug: "folha" },
   { kind: "project", slug: "ai-persona" },
   { kind: "project", slug: "itau-java-api" },
   { kind: "project", slug: "cli-books" },
