@@ -78,15 +78,15 @@ describe("elenco", () => {
     }
   });
 
-  it("separa a grade em páginas de 3×3 sem perder nem repetir ninguém", () => {
-    assert.equal(rosterPageSize, 9);
+  it("separa a grade em páginas de 4×3 (largura × altura) sem perder nem repetir ninguém", () => {
+    assert.equal(rosterPageSize, 12);
     const pages = pageCount(items);
-    assert.equal(pages, Math.ceil(items.length / 9));
+    assert.equal(pages, Math.ceil(items.length / 12));
     const ids = Array.from({ length: pages }, (_, page) =>
       pageItems(items, page).map((item) => item.id),
     ).flat();
     assert.deepEqual(ids, items.map((item) => item.id));
-    assert.ok(pageItems(items, 0).length <= 9);
+    assert.ok(pageItems(items, 0).length <= 12);
   });
 
   it("segura a página fora do intervalo e acha a página de cada retrato", () => {
